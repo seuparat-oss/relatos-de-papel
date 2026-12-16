@@ -1,11 +1,11 @@
 // src/App.jsx
 import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap/dist/css/libros.css'
+import './styles/portadas.css'
 
 
-import Nav from './components/Nav.jsx'
-import Footer from './components/Footer.jsx'
-import FormularioContacto from './components/FormularioContacto.jsx'
+import Nav from './components/Nav/Nav.jsx'
+import Footer from './components/Footer/Footer.jsx'
+import FormularioContacto from './components/FormularioContacto/FormularioContacto.jsx'
 import { calcularDescuento } from './utils/calculos.js'
 
 function App() {

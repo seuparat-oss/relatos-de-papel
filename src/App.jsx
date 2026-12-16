@@ -7,34 +7,24 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import { TiendaProvider, useTienda } from "./context/TiendaContext";
-import FormularioLanding from "./components/FormularioLanding";
-import FormularioInicioSesion from "./components/FormularioInicioSesion";
-import FormularioPrincipal from "./components/FormularioPrincipal";
-import VistaLibro from "./components/VistaLibro";
-import VistaCheckout from "./components/VistaCheckout";
-import VistaPerfil from "./components/VistaPerfil";
-import NavCarrito from "./components/NavCarrito";
-import Formulariocarrito from "./components/Formulariocarrito";
+import { TiendaProvider } from "./context/TiendaContext";
+import { useTienda } from "./hooks/useTienda";
+
+// Páginas (una por ruta)
+import Landing from "./pages/Landing/Landing";
+import Login from "./pages/Login/Login";
+import Catalogo from "./pages/Catalogo/Catalogo";
+import DetalleLibro from "./pages/DetalleLibro/DetalleLibro";
+import Checkout from "./pages/Checkout/Checkout";
+import Perfil from "./pages/Perfil/Perfil";
+
+// Componentes compartidos
+import NavCarrito from "./components/NavCarrito/NavCarrito";
+import CarritoDrawer from "./components/Carrito/CarritoDrawer";
+
+import RutaProtegida from "./routes/RutaProtegida";
 import { notificarMensaje } from "./utils/notificaciones";
 import { useRef } from "react";
-
-function RutaProtegida({ children }) {
-  const { usuario } = useTienda();
-  const location = useLocation();
-
-  if (!usuario) {
-    return (
-      <Navigate
-        to="/login"
-        state={{ from: location.pathname }}
-        replace
-      />
-    );
-  }
-
-  return children;
-}
 
 function LayoutApp() {
   const location = useLocation();
@@ -95,18 +85,18 @@ function LayoutApp() {
       <Routes>
         <Route
           path="/"
-          element={<FormularioLanding onBuscar={setBusqueda} />}
+          element={<Landing onBuscar={setBusqueda} />}
         />
 
         <Route
           path="/login"
-          element={<FormularioInicioSesion onLogin={setUsuario} />}
+          element={<Login onLogin={setUsuario} />}
         />
 
         <Route
           path="/catalogo"
           element={
-            <FormularioPrincipal
+            <Catalogo
               carrito={carrito}
               busqueda={busqueda}
             />
@@ -116,7 +106,7 @@ function LayoutApp() {
         <Route
           path="/libro/:id"
           element={
-            <VistaLibro
+            <DetalleLibro
               carrito={carrito}
               onAgregarLibro={agregarLibro}
             />
@@ -127,7 +117,7 @@ function LayoutApp() {
           path="/checkout"
           element={
             <RutaProtegida>
-              <VistaCheckout
+              <Checkout
                 usuario={usuario}
                 carrito={carrito}
                 onCompletarPedido={completarPedido}
@@ -140,7 +130,7 @@ function LayoutApp() {
           path="/perfil"
           element={
             <RutaProtegida>
-              <VistaPerfil
+              <Perfil
                 usuario={usuario}
                 pedidos={pedidos}
                 onLogout={cerrarSesion}
@@ -153,7 +143,7 @@ function LayoutApp() {
       </Routes>
 
       {mostrarNavYCarrito && (
-        <Formulariocarrito
+        <CarritoDrawer
           abierto={carritoAbierto}
           items={carrito}
           onCerrar={() => setCarritoAbierto(false)}

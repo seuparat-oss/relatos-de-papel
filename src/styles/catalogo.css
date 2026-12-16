@@ -1,0 +1,464 @@
+:root {
+  --bg-crema: #fbf7f0;
+  --verde-bosque: #304938;
+  --terracota: #b04b24;
+  --terracota-hover: #963d1b;
+  --mostaza: #e5c365;
+  --azul-pizarra: #5b7eb0;
+  --ciruela: #6e3554;
+  --carbon: #3b3532;
+  --durazno: #d68556;
+  --salvia: #7d968d;
+  --texto-oscuro: #1f2421;
+  --texto-gris: #5c5e5b;
+  --borde-boton: #7a7067;
+
+  --fuente-serif: "Lora", Georgia, serif;
+  --fuente-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-crema);
+  font-family: var(--fuente-sans);
+  color: var(--texto-oscuro);
+  overflow-x: hidden;
+}
+
+/* Cabecera responsive */
+.catalogo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+  gap: 0.75rem 1rem;
+}
+
+.catalogo-titulo-principal {
+  font-family: var(--fuente-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.catalogo-contador {
+  font-family: var(--fuente-sans);
+  font-size: 0.875rem;
+  color: var(--texto-gris);
+  white-space: nowrap;
+}
+
+/* Cuadrícula: 5 columnas en escritorio */
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 2.25rem;
+  align-items: start;
+  width: 100%;
+}
+
+/* Pantallas medianas-grandes: 4 columnas */
+@media (max-width: 1399px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+
+/* Tablets horizontales: 3 columnas */
+@media (max-width: 1199px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 2rem;
+  }
+}
+
+/* Tablets verticales y móviles grandes: 2 columnas */
+@media (max-width: 767px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 1.75rem;
+  }
+}
+
+/* Móviles pequeños: 1 columna centrada */
+@media (max-width: 479px) {
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 1.75rem;
+  }
+
+  .catalogo-grid .libro-card {
+    max-width: 280px;
+  }
+}
+
+/* Tarjeta */
+.libro-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente-sans);
+}
+
+/* Portada del libro */
+.libro-portada {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3.05;
+  border-radius: 5px 12px 12px 5px;
+  padding: clamp(1rem, 1.5vw, 1.5rem) clamp(0.9rem, 1.2vw, 1.25rem)
+    clamp(0.9rem, 1.2vw, 1.25rem) clamp(1.2rem, 1.6vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+
+/* Lomo izquierdo */
+.libro-portada::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(8px, 1vw, 12px);
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.08) 60%,
+    rgba(255, 255, 255, 0.08) 85%,
+    transparent 100%
+  );
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Variantes de color */
+.portada-verde {
+  background-color: var(--verde-bosque);
+  color: #dce4de;
+}
+
+.portada-terracota {
+  background-color: var(--terracota);
+  color: #f6dfd4;
+}
+
+.portada-mostaza {
+  background-color: var(--mostaza);
+  color: #2f2818;
+}
+
+.portada-azul {
+  background-color: var(--azul-pizarra);
+  color: #e6eef8;
+}
+
+.portada-ciruela {
+  background-color: var(--ciruela);
+  color: #f2e4ec;
+}
+
+.portada-carbon {
+  background-color: var(--carbon);
+  color: #e2dcd8;
+}
+
+.portada-durazno {
+  background-color: var(--durazno);
+  color: #2d1e14;
+}
+
+.portada-salvia {
+  background-color: var(--salvia);
+  color: #e7efec;
+}
+
+.portada-titulo {
+  font-family: var(--fuente-serif);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: inherit;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.portada-categoria {
+  font-size: clamp(0.62rem, 0.75vw, 0.68rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  color: inherit;
+}
+
+/* Datos bajo la portada */
+.libro-info {
+  text-align: left;
+  margin-bottom: 0.85rem;
+}
+
+.libro-titulo {
+  font-family: var(--fuente-serif);
+  font-size: clamp(0.92rem, 1.02vw, 1.02rem);
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+  color: var(--texto-oscuro);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.libro-autor {
+  font-size: clamp(0.8rem, 0.9vw, 0.85rem);
+  color: var(--texto-gris);
+  margin: 0 0 0.3rem;
+}
+
+.libro-precio {
+  font-size: clamp(0.85rem, 0.95vw, 0.88rem);
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  margin: 0;
+}
+
+/* Botones */
+.btn-catalogo {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9999px;
+  font-family: var(--fuente-sans);
+  font-size: clamp(0.8rem, 0.9vw, 0.85rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  margin-top: 0;
+}
+
+.btn-catalogo.btn-primario {
+  background-color: var(--terracota);
+  color: #ffffff;
+  border: 1px solid var(--terracota);
+}
+
+.btn-catalogo.btn-primario:hover {
+  background-color: var(--terracota-hover);
+  border-color: var(--terracota-hover);
+}
+
+.btn-catalogo.btn-secundario {
+  background-color: transparent;
+  color: var(--texto-oscuro);
+  border: 1px solid var(--borde-boton);
+}
+
+.btn-catalogo.btn-secundario:hover {
+  background-color: rgba(110, 99, 89, 0.08);
+}
+
+.libro-portada.rp-portada--mini {
+  width: 48px;
+  height: 68px;
+  aspect-ratio: auto;
+  padding: 0.35rem 0.4rem 0.35rem 0.65rem;
+  border-radius: 4px 8px 8px 4px;
+  margin-bottom: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  justify-content: center;
+}
+
+.libro-portada.rp-portada--mini::before {
+  width: 6px;
+}
+
+.libro-portada.rp-portada--mini .portada-titulo {
+  font-size: 0.65rem;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;            /* versión estándar: quita el aviso */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   Página de catálogo (solo CSS)
+   :has(.catalogo-header) limita estas reglas a la
+   página de catálogo; el login no se ve afectado.
+   ========================================= */
+.sesion-seccion:has(.catalogo-header) {
+  width: 100%;
+  max-width: 1240px;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Antetítulo "CATÁLOGO" */
+.sesion-seccion:has(.catalogo-header) .subtitulo-seccion {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #b04b24;
+}
+
+/* Títulos en serif */
+.sesion-seccion:has(.catalogo-header) .catalogo-titulo-principal,
+.sesion-seccion:has(.catalogo-header) .portada-titulo,
+.sesion-seccion:has(.catalogo-header) .libro-titulo {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.sesion-seccion:has(.catalogo-header) .catalogo-header {
+  margin-bottom: 1rem;
+}
+
+.sesion-seccion:has(.catalogo-header) .catalogo-titulo-principal {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+}
+
+/* Géneros sin franja de fondo, alineados con el contenido */
+.sesion-seccion:has(.catalogo-header) .explora-genero-bar {
+  background-color: transparent;
+  padding: 0 0 1.25rem !important;
+}
+
+.sesion-seccion:has(.catalogo-header) .explora-genero-bar .container {
+  max-width: none;
+  padding: 0;
+}
+
+.sesion-seccion:has(.catalogo-header) .explora-genero-bar br {
+  display: none;
+}
+
+/* Cuadrícula: entran tantos libros como quepan (mín. 140 px de ancho) */
+.sesion-seccion:has(.catalogo-header) .catalogo-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  justify-items: stretch;
+  column-gap: 1.25rem;
+  row-gap: 2rem;
+}
+
+.sesion-seccion:has(.catalogo-header) .libro-card {
+  max-width: none;
+}
+
+/* Portada con proporción de libro: 2 de ancho por 3 de alto */
+.sesion-seccion:has(.catalogo-header) .libro-card .libro-portada {
+  aspect-ratio: 2 / 3;
+  margin-bottom: 0.6rem;
+}
+
+.sesion-seccion:has(.catalogo-header) .libro-card .portada-titulo {
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  line-height: 1.2;
+}
+
+/* Datos bajo la portada */
+.sesion-seccion:has(.catalogo-header) .libro-info {
+  margin-bottom: 0.5rem;
+}
+
+.sesion-seccion:has(.catalogo-header) .libro-info .libro-titulo {
+  padding-top: 0;
+  margin-bottom: 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* Móvil: dos libros por fila */
+@media (max-width: 575.98px) {
+  .sesion-seccion:has(.catalogo-header) {
+    padding: 1.5rem 1rem 3rem !important;
+  }
+
+  .sesion-seccion:has(.catalogo-header) .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.9rem;
+  }
+}
+
+/* =========================================
+   Detalle del libro ajustado a la pantalla (solo CSS)
+   :has(> .row.g-5 .libro-portada) limita las reglas a la
+   página de detalle. Los !important ganan a los estilos
+   escritos en línea (style={{...}}) del JSX.
+   ========================================= */
+section.container:has(> .row.g-5 .libro-portada) {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.5rem !important;
+  text-align: left;
+}
+
+/* "← Volver al catálogo" */
+section.container:has(> .row.g-5 .libro-portada) > .btn-link {
+  margin-bottom: 1rem !important;
+  font-size: 0.95rem;
+}
+
+/* Menos separación entre columnas */
+section.container:has(> .row.g-5 .libro-portada) > .row.g-5 {
+  --bs-gutter-y: 1.25rem;
+  --bs-gutter-x: 2.5rem;
+}
+
+/* Portada: alto según la pantalla */
+section.container:has(> .row.g-5 .libro-portada) .libro-portada {
+  min-height: 0 !important;
+  height: clamp(220px, 46vh, 330px);
+  max-width: 220px !important;
+  aspect-ratio: auto;
+  margin-bottom: 0;
+}
+
+/* Textos más compactos */
+section.container:has(> .row.g-5 .libro-portada) h1 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+section.container:has(> .row.g-5 .libro-portada) .fs-5.text-muted {
+  font-size: 1.05rem !important;
+  margin-bottom: 0.5rem;
+}
+
+section.container:has(> .row.g-5 .libro-portada) .fs-4 {
+  font-size: 1.4rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+section.container:has(> .row.g-5 .libro-portada) .col-lg-9 > p.mb-4 {
+  margin-bottom: 0.75rem !important;
+  max-width: 62ch;
+}
+
+section.container:has(> .row.g-5 .libro-portada) .list-unstyled {
+  margin-bottom: 1rem !important;
+  line-height: 1.5;
+}
+
+/* Móvil: portada centrada y más baja */
+@media (max-width: 767.98px) {
+  section.container:has(> .row.g-5 .libro-portada) .libro-portada {
+    height: 240px;
+    max-width: 170px !important;
+  }
+}

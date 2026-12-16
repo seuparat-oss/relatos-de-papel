@@ -1,3 +1,7 @@
+
+
+
+
 .sesion-seccion,
 .sesion-fila {
   min-height: 100dvh;
@@ -100,4 +104,219 @@
   cursor: pointer;
   color: #5c534a !important;
   margin-left: 0.5rem;
+}
+
+
+/* =========================================
+   Ajustes para igualar el diseño de referencia
+   (van al final de sesion.css; .sesion-seccion delante
+   para ganar a las reglas !important de portadas.css)
+   ========================================= */
+
+/* ---------- Columna izquierda (verde) ---------- */
+.sesion-seccion .portada-bosque {
+  background-color: #2f4a3a;
+}
+
+/* Marca: serif y un poco más grande */
+.sesion-seccion .sesion-marca-texto {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  color: #f6f1e7;
+}
+
+/* Libros pegados al margen y más grandes */
+.sesion-seccion .portada-bosque .espacio-bajar-libros {
+  padding-left: 0 !important;
+  gap: 16px !important;
+}
+
+.sesion-seccion .portada-bosque .libro-portada {
+  padding: 20px 14px 14px 16px !important;
+  box-shadow: 0 22px 34px -12px rgba(0, 0, 0, 0.45);
+}
+
+.sesion-seccion .portada-bosque .pos-libro-izq {
+  width: 110px !important;
+  height: 230px !important;
+}
+
+.sesion-seccion .portada-bosque .pos-libro-centro {
+  width: 140px !important;
+  height: 300px !important;
+}
+
+.sesion-seccion .portada-bosque .pos-libro-der {
+  width: 100px !important;
+  height: 200px !important;
+}
+
+.sesion-seccion .portada-bosque .libro-portada span {
+  font-size: 1.05rem !important;
+}
+
+.sesion-seccion .portada-bosque .pos-libro-centro span {
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+}
+
+/* Texto inferior */
+.sesion-seccion .sesion-titulo-esperando {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: #f6f1e7;
+}
+
+.sesion-seccion .sesion-subtitulo-intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(246, 241, 231, 0.85);
+}
+
+/* ---------- Columna derecha (formulario) ---------- */
+.sesion-seccion .sesion-columna-derecha {
+  background-color: #f4efe6;
+}
+
+.sesion-contenedor-form {
+  max-width: 420px;
+}
+
+.sesion-seccion .sesion-bienvenida {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.sesion-seccion .sesion-contenedor-form .titulo-seccion {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 0.4rem;
+}
+
+.sesion-seccion .label-campo {
+  font-size: 0.92rem;
+}
+
+/* Correo y contraseña con el mismo aspecto */
+.sesion-seccion .input-papel,
+.sesion-seccion .caja-password {
+  height: 52px;
+  background-color: #fffdf7 !important;
+  border: 1px solid #ddd3c2 !important;
+  border-radius: 12px !important;
+  font-size: 1rem;
+  box-shadow: none !important;
+}
+
+.sesion-seccion .input-papel {
+  padding: 0 1rem;
+}
+
+.sesion-seccion .caja-password {
+  padding: 0 1rem !important;
+}
+
+/* Foco terracota en lugar del azul de Bootstrap */
+.sesion-seccion .input-papel:focus,
+.sesion-seccion .caja-password:focus-within {
+  border-color: #b5522a !important;
+  box-shadow: 0 0 0 3px rgba(181, 82, 42, 0.15) !important;
+}
+
+/* Botón ancho completo y redondeado */
+.sesion-seccion .btn-iniciar {
+  width: 100%;
+  height: 54px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* Separador y texto de soporte */
+.sesion-seccion hr {
+  border-color: #d9cfbd;
+  opacity: 1;
+}
+
+.sesion-seccion .sesion-soporte {
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+/* Textos del formulario siempre a la izquierda */
+.sesion-contenedor-form {
+  text-align: left;
+}
+
+/* Margen interior de la columna verde, como en la referencia */
+@media (min-width: 992px) {
+  .sesion-seccion .sesion-columna-izquierda {
+    padding: 2.75rem 1.5rem 2.5rem !important;
+  }
+
+  .sesion-seccion .portada-bosque .bajar-titulo-marca {
+    margin-top: 0 !important;
+  }
+
+  .sesion-seccion .portada-bosque .espacio-bajar-libros {
+    margin-top: 5rem !important;
+  }
+}
+
+.sesion-seccion .sesion-subtitulo-intro {
+  text-align: left;
+}
+
+/* Móvil: libros más pequeños para que quepan los tres en una fila */
+@media (max-width: 767.98px) {
+  .sesion-seccion .portada-bosque .espacio-bajar-libros {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+
+  .sesion-seccion .portada-bosque .pos-libro-izq {
+    width: 84px !important;
+    height: 170px !important;
+  }
+
+  .sesion-seccion .portada-bosque .pos-libro-centro {
+    width: 108px !important;
+    height: 220px !important;
+  }
+
+  .sesion-seccion .portada-bosque .pos-libro-der {
+    width: 78px !important;
+    height: 150px !important;
+  }
+
+  .sesion-seccion .portada-bosque .libro-portada {
+    padding: 14px 8px 10px 14px !important;
+  }
+
+  .sesion-seccion .portada-bosque .libro-portada span {
+    font-size: 0.85rem !important;
+  }
+
+  .sesion-seccion .portada-bosque .pos-libro-centro span {
+    font-size: 1.05rem !important;
+  }
+}
+@media (min-width: 992px) {
+  .sesion-seccion .sesion-columna-derecha {
+    align-items: flex-start !important;
+    padding-top: 7.5rem !important;
+  }
+}
+.sesion-seccion input:-webkit-autofill,
+.sesion-seccion input:-webkit-autofill:hover,
+.sesion-seccion input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fffdf7 inset !important;
+  -webkit-text-fill-color: #1f2421 !important;
+  font-size: 1rem;
+  transition: background-color 9999s ease-out 0s;
 }
